@@ -1,0 +1,103 @@
+CHANGE LOG - since the 22 May 2026 draft. Section numbers are from the current version.
+
+
+CHAPTER 1
+
+1.3  Inline math tuple in the problem statement moved to display.
+
+1.4  Objectives rewritten. General objective is now a differentiable, calibrated
+     surrogate for a non-differentiable rule engine, faithful enough to optimize
+     through. Reason: the gradient-boosted tree reaches QWK 0.9551 against 0.9723,
+     so accuracy does not justify the network, and differentiability is the
+     property the recommender actually consumes. Objective (c) names the tree as
+     the bound on fidelity attainable without differentiability. Objective (d)
+     becomes "test whether the Student is a sufficient surrogate to optimize
+     through." Objective (e) drops OCR.
+
+1.6  Added a limitation on the 19-nutrient representation: foods with identical
+     nutrient vectors are indistinguishable to Teacher, Student and recommender
+     alike, and glycemic index, physical form, degree of processing and
+     bioavailability cannot influence any output. Added a paragraph stating that
+     every metric measures agreement with the Teacher rather than correctness.
+     Deleted the manual/OCR entry sentence. "Safe for a healthy adult" replaced
+     with guideline-threshold wording.
+
+
+CHAPTER 2
+
+2.2  OCR for Nutrition Label Digitization deleted. Former 2.3 and 2.4 renumber
+     to 2.2 and 2.3.
+
+2.1.3  Corrected. Aggregation was described as mean and max pooling, calling mean
+     "a generalization of the sum operator," directly under the Zaheer
+     decomposition, which is stated with a sum.
+
+2.2.2  Removed the claim that the design is "the appropriate design for a
+     clinical decision-support tool." "Graded diagnostic probabilities" becomes
+     "graded probability estimates." The universal-approximation passage now
+     states that the Teacher defines the target and bounds attainable performance.
+
+
+CHAPTER 3
+
+3.2.2  "Free sugar limits" becomes "sugar limits." The field is Open Food Facts
+     total sugars.
+
+3.4.1  Pooling equation corrected from mean-plus-max to sum-plus-max. The
+     deployed model is deepsets_sum; the equation, the surrounding prose, the
+     architecture figure caption and the padding sentence in 3.4.3 all described
+     the ablation arm instead. No reported number changes. Justification added:
+     dietary risk is cumulative, and mean pooling discards total load, since a log
+     with one high-sodium food and a log with ten share the same mean. This
+     predicts the observed ordering, naive 0.9117, mean-plus-max 0.9667,
+     sum-plus-max 0.9720.
+
+3.4.3  Renamed from "Training Procedure" to "Training the Student." Rationale
+     added beside each setting rather than as a separate subsection: 500,000
+     samples from the learning curve, n_p = 5 from the Monte Carlo convergence
+     analysis, bandwidth held at +/-5% because the 0.001 gap to the sweep optimum
+     is within seed variation, lambda_f = 1 because the sweep is flat, capacity
+     untuned.
+
+3.6  New opening paragraph. The Teacher supplies all reference labels, so every
+     metric measures agreement and exact reproduction is the ceiling. QWK 0.972
+     reads as 2.8% residual disagreement, not 97.2% accuracy.
+
+OCR Module Integration deleted.
+
+
+CHAPTER 4
+
+4.3  Ceiling framing echoed where QWK is first reported.
+
+4.7.3  "Hits the lowest reachable risk" removed. The ranker takes the argmin of
+     the Student's risk while every reported severity is Teacher-scored, so
+     Teacher-optimality was never measured. Now states that the filter selects the
+     minimum-risk compliant candidate under the Student's ranking, and that the
+     measured claim is comparative. Same correction in the abstract and
+     Conclusion 6.
+
+4.8  Added a paragraph on what the fidelity result does and does not establish,
+     including the consequence for the diabetic personas: carbohydrate and sugar
+     load are modelled, the rate at which a food delivers them is not.
+
+Table 4.1 reformatted to fit the text width.
+
+
+CHAPTER 5
+
+5.1  Input-method clause removed.
+
+5.2  Seven conclusions to nine, reordered to follow the objectives. Item 7
+     (prototype) and item 8 (general objective) are new; item 8 was the gap, since
+     nothing previously stated that optimization through the surrogate produces
+     Teacher-endorsed recommendations, which left the null recommender result
+     reading as a failed general objective. The gradient-boosted-tree comparison
+     moved out of the ablation conclusion into item 8. Item 9 previously called
+     the two justifications "independent"; the reframed objectives link them, so
+     it now states that the general objective is answered in two parts and that
+     part one holds regardless of part two.
+
+5.3  OCR evaluation item replaced with "Beyond the nutrient vector": extend the
+     representation with glycemic index, physical form and a processing
+     classification, which requires a composition database that carries them.

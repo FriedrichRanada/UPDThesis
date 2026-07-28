@@ -1,0 +1,2 @@
+group,qwk_mean,qwk_std,weighted_f1_mean,weighted_f1_std,macro_f1_mean,macro_f1_std,macro_mae_mean,macro_mae_std,mean_kl_mean,mean_kl_std,emd_mean,emd_std,exp_mae_mean,exp_mae_std,brier_mean,brier_std,flag_weighted_f1_mean,flag_weighted_f1_std,flag_macro_f1_mean,flag_macro_f1_std,w_flag,n_seeds
+v2,0.9683677008449993,,0.927235530580268,,0.9272355305802679,,0.07498,,0.1428704559803009,,0.09464358119739963,,0.08977672115301936,,0.10533652454614639,,0.987475437111507,,0.9093382898034803,,,1

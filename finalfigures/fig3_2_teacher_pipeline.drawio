@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" modified="2026-07-29T00:00:00.000Z" type="device" version="24.0.0">
+  <diagram name="Page-1" id="fig3_2">
+    <mxGraphModel dx="1100" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;Figure 3.2 &#x2014; Teacher Pipeline: Rule-Based Labeling Function&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="150" y="10" width="550" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;Input&lt;/b&gt;&lt;br&gt;(food log, candidate food, persona axes)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="250" y="60" width="350" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;i&gt;Step 1 &#x2014; Personalization function &#x3C0;&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="270" y="130" width="310" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;strokeColor=#999999;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="40" y="160" width="770" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="Schofield BMR &#xD7; PAL &#x2192; TDEE&lt;br&gt;BMI-tiered modifier (lose / maintain / gain)&lt;br&gt;&#x2192; personalized energy target E_target" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+          <mxGeometry x="60" y="175" width="330" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="Field dispatch (4 rules):&lt;br&gt;&#x2022; Energy-proportional &#x2192; fraction of E_target&lt;br&gt;&#x2022; Body-weight-proportional &#x2192; 1.05 &#xD7; w (protein)&lt;br&gt;&#x2022; Clinical clamp &#x2192; Na &#x2264; 1500 (BP); sugars &#x2264; 5% E (DM)&lt;br&gt;&#x2022; Pass-through &#x2192; micronutrients unchanged" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+          <mxGeometry x="460" y="170" width="330" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="Personalized PDRI thresholds (target, UL) per nutrient" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="210" y="285" width="430" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="6" target="8" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="7" target="8" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="3" target="5" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;i&gt;Step 2 &#x2014; Cumulative nutrient totals&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="280" y="360" width="290" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="C = &#x2211; x_i (log foods) + x_new (candidate)&lt;br&gt;serving-size-scaled per food; 19 nutrients tracked" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="210" y="390" width="430" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="8" target="13" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="&lt;i&gt;Step 3 &#x2014; Dual-output labeling&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="290" y="470" width="270" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;strokeColor=#999999;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="40" y="500" width="770" height="370" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;Flag computation&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="80" y="520" width="280" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;Ordinal scoring&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="490" y="520" width="280" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="13" target="17" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="13" target="18" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="19 per-nutrient flags&lt;br&gt;limit nutrients: fire if C &gt; UL&lt;br&gt;beneficial nutrients: fire if C &lt; 50% target" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+          <mxGeometry x="80" y="580" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="17" target="21" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="8 log-level pattern flags&lt;br&gt;e.g. repeated high sodium, Ca&#x2013;Fe antagonism,&lt;br&gt;vitamin C&#x2013;Fe synergy missed, energy near cap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+          <mxGeometry x="80" y="660" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="21" target="23" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="Compute per-nutrient fit scores&lt;br&gt;classify into 4 ordinal categories:&lt;br&gt;Slots In / Acceptable / Caution / Budget Breaker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+          <mxGeometry x="490" y="580" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="18" target="25" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="Monte Carlo perturbation&lt;br&gt;run scoring n_p = 5 times with thresholds&lt;br&gt;independently perturbed by &#xB1;5% uniform noise&lt;br&gt;&#x2192; empirical class-frequency vector" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+          <mxGeometry x="490" y="660" width="280" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="25" target="27" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="&lt;b&gt;f &#x2208; {0, 1}&#xB2;&#x2077;&lt;/b&gt;&lt;br&gt;binary warning flag vector" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="95" y="770" width="250" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="23" target="29" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="&lt;b&gt;q &#x2208; &#x394;&#xB3;&lt;/b&gt;&lt;br&gt;4-class soft ordinal probability vector" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="505" y="770" width="250" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="27" target="31" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="&lt;i&gt;Both outputs together form the supervision signal (f, q) for the Student&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="230" y="850" width="390" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

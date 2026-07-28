@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" modified="2026-07-29T00:00:00.000Z" type="device" version="24.0.0">
+  <diagram name="Page-1" id="fig3_3">
+    <mxGraphModel dx="1200" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;Figure 3.3 — Student Architecture&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="370" y="10" width="360" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="Food log {x&#x2081;, &#x2026;, x_K}&lt;br&gt;K &#x2208; [0, 15], each x_i &#x2208; &#x211D;&#xB9;&#x2079;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="60" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;FoodEncoder &#x3C6; (shared weights)&lt;/b&gt;&lt;br&gt;log1p &#x2192; z-score &#x2192; Linear 19&#x2192;128 &#x2192; ReLU &#x2192; Linear 128&#x2192;64 &#x2192; ReLU" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="20" y="150" width="300" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="3" target="4" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="{h&#x2081;, &#x2026;, h_K} &#x2208; &#x211D;&#x2076;&#x2074;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="60" y="240" width="200" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="4" target="6" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;Set aggregation (permutation-invariant)&lt;/b&gt;&lt;br&gt;s = [sum_i(h_i) &#x2016; max_i(h_i)]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="20" y="310" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="6" target="8" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="s &#x2208; &#x211D;&#xB9;&#xB2;&#x2078;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="90" y="395" width="140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="8" target="10" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="Candidate food x_new&lt;br&gt;&#x2208; &#x211D;&#xB9;&#x2079;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="400" y="60" width="210" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="FoodEncoder &#x3C6; (same weights)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="400" y="165" width="210" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="12" target="13" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="h_new &#x2208; &#x211D;&#x2076;&#x2074;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="435" y="240" width="140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="13" target="15" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="Persona&lt;br&gt;4 categorical + 5 continuous axes" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="720" y="60" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;PersonaEncoder&lt;/b&gt;&lt;br&gt;4 embedding tables + Linear 5&#x2192;16&#x2192;8 MLP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="720" y="155" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="17" target="18" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="p &#x2208; &#x211D;&#xB9;&#x2078;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="790" y="240" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="18" target="20" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="&lt;b&gt;Concatenate [ s &#x2016; h_new &#x2016; p ] &#x2192; &#x211D;&#xB2;&#xB9;&#x2070;&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="250" y="470" width="500" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="10" target="22" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="15" target="22" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="20" target="22" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="26" value="&lt;b&gt;Interaction trunk&lt;/b&gt;&lt;br&gt;Linear 210&#x2192;128 &#x2192; ReLU &#x2192; Dropout(0.2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="280" y="555" width="440" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="22" target="26" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="28" value="&lt;i&gt;z* &#x2208; &#x211D;&#xB9;&#xB2;&#x2078; (shared context representation)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="310" y="640" width="380" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="26" target="28" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="30" value="&lt;b&gt;Flag head&lt;/b&gt;&lt;br&gt;Linear 128&#x2192;64 &#x2192; ReLU &#x2192; Linear 64&#x2192;27&lt;br&gt;(BCE loss)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="120" y="720" width="300" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="&lt;b&gt;Ordinal head&lt;/b&gt;&lt;br&gt;Linear 128&#x2192;64 &#x2192; ReLU &#x2192; Linear 64&#x2192;4 &#x2192; log-softmax&lt;br&gt;(KL divergence loss)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="560" y="720" width="340" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="32" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="28" target="30" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="28" target="31" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="27 flag probabilities" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="160" y="820" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="4-class ordinal distribution" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="620" y="820" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="30" target="34" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="31" target="35" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

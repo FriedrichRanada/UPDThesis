@@ -1,0 +1,90 @@
+<mxfile host="app.diagrams.net" modified="2026-07-29T00:00:00.000Z" type="device" version="24.0.0">
+  <diagram name="Page-1" id="fig3_1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;Figure 3.1 &#x2014; Teacher&#x2013;Student Framework Overview&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="310" y="10" width="480" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;strokeColor=#999999;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="20" y="200" width="200" height="350" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;i&gt;Knowledge sources&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="30" y="205" width="130" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="PDRI 2018&lt;br&gt;(27 personas)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="240" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="CPG 2020&lt;br&gt;(BP modifiers)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="310" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="WHO 2012/15/23&lt;br&gt;(Na, K, sugars, diet)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="380" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="FAO/WHO/UNU 2004&lt;br&gt;(Schofield BMR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="40" y="450" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;Random Set Construction&lt;/b&gt;&lt;br&gt;sample (log, candidate food, persona)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="400" y="60" width="300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="(log, food, persona) triple" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="420" y="150" width="260" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="9" target="10" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;TEACHER&lt;/b&gt;&lt;br&gt;Deterministic rule engine" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="300" y="260" width="210" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;STUDENT&lt;/b&gt;&lt;br&gt;Deep Sets dual-head network" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="590" y="260" width="230" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="&lt;i&gt;encode rules&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" source="3" target="12" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="10" target="12" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="10" target="13" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;Soft labels:&lt;/b&gt;&lt;br&gt;27-d binary flags + 4-class soft ordinal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="280" y="380" width="250" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="12" target="17" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;Predictions:&lt;/b&gt;&lt;br&gt;27 flag logits + 4-class log-softmax" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="590" y="380" width="230" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="13" target="19" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="&lt;i&gt;backprop&lt;/i&gt;" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=10;" parent="1" vertex="1">
+          <mxGeometry x="830" y="410" width="70" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="&lt;b&gt;&#x2112; = &#x3BB;_f &#xB7; BCE(flags) + &#x3BB;_o &#xB7; D_KL(ordinal)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="310" y="490" width="480" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="17" target="22" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" style="edgeStyle=orthogonalEdgeStyle;" parent="1" source="19" target="22" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" style="edgeStyle=orthogonalEdgeStyle;curved=1;dashed=1;" parent="1" source="22" target="13" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="512"/>
+              <mxPoint x="870" y="290"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="&lt;i&gt;Inference&lt;br&gt;Trained Student is deployed alone.&lt;br&gt;Teacher is training-time only.&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="400" y="570" width="300" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

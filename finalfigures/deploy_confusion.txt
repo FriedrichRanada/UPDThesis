@@ -1,0 +1,35 @@
+======================================================================
+DEPLOYMENT-MODEL 4x4 ORDINAL CONFUSION (row-normalized = recall)
+======================================================================
+checkpoint : nutricontext_headline_v2.pt
+sha256     : 5c1feb2a7b5c086da03b77c2b7f044c47363c5a8c0d77848712369c98a9d9d89
+eval cache : study_evalset.npz  (30k, stratified 25%/class; frozen)
+model      : deepsets_sum, persona-on  (deployment / shipped)
+note       : headline QWK = 0.9723 +/- 0.0018 (5-seed mean); this
+             checkpoint is seed-3 (checkpoint QWK 0.9716, an artifact).
+             Rows=true argmax, Cols=pred argmax. Diagonal = per-class RECALL.
+
+RAW COUNTS
+true \ pred            Slots In    Acceptable       Caution  Budget Break
+Slots In                 7267           188            44             1
+Acceptable                294          6530           676             0
+Caution                    23           112          6917           448
+Budget Breaker              0             0           155          7345
+
+ROW-NORMALIZED (recall on diagonal)
+true \ pred            Slots In    Acceptable       Caution  Budget Break
+Slots In               0.9689        0.0251        0.0059        0.0001
+Acceptable             0.0392        0.8707        0.0901        0.0000
+Caution                0.0031        0.0149        0.9223        0.0597
+Budget Breaker         0.0000        0.0000        0.0207        0.9793
+
+PER-CLASS RECALL (diagonal) + support
+  recall(Slots In       ) = 0.9689   (n_true = 7,500)
+  recall(Acceptable     ) = 0.8707   (n_true = 7,500)
+  recall(Caution        ) = 0.9223   (n_true = 7,500)
+  recall(Budget Breaker ) = 0.9793   (n_true = 7,500)
+
+THIN-CLASS BLEED ROWS (where true Acceptable/Caution go)
+  true Acceptable  : recall=0.8707  ->  {'Slots In': 0.0392, 'Acceptable': 0.8707, 'Caution': 0.0901, 'Budget Breaker': 0.0}
+  true Caution     : recall=0.9223  ->  {'Slots In': 0.0031, 'Acceptable': 0.0149, 'Caution': 0.9223, 'Budget Breaker': 0.0597}
+======================================================================

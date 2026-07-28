@@ -1,0 +1,33 @@
+[diag] loading OFF: off_surviving\off_surviving.tsv
+[diag] loading checkpoint: study_ckpts\persona\persona__persona_on_s1.pt (device=cuda)
+[diag] rejection-sampling Caution (target argmax=2000, present=4000, tau=0.2) — teacher is CPU-bound, be patient …
+[diag] sampling done: {'drawn': 50000, 'hit_rate': 0.04, 'n_argmax': 2000, 'n_present': 884, 'chunks': 1}
+[diag] cached → caution_diag_v2_s1\target_argmax_eval.npz  (n=2,000)
+[diag] cached → caution_diag_v2_s1\target_present_eval.npz  (n=884)
+[diag] drawing representative pool (n=30,000) …
+
+======================================================================
+THIN-CLASS DIAGNOSTIC REPORT — target: Caution (idx 2)
+======================================================================
+sampling hit-rate (argmax==Caution): 4.0000%  (2,000 kept of 50,000 drawn)
+
+(a) RECALL on true-Caution  (n=2,000)
+    recall(Caution) = 0.925
+    where true-Caution rows are predicted: {'Slots In': 0.002, 'Acceptable': 0.017, 'Caution': 0.9255, 'Budget Breaker': 0.0555}
+
+(b) CALIBRATION on random pool  (n=30,000) — HEADLINE
+    mean predicted P(Caution) = 0.281
+    mean true    P(Caution)  = 0.282
+    abs calibration error    = 0.055
+    reliability [pred, true, n]: [(0.005, 0.006, 19587), (0.144, 0.156, 756), (0.247, 0.269, 460), (0.349, 0.384, 370), (0.45, 0.483, 362), (0.552, 0.547, 382), (0.651, 0.671, 404), (0.751, 0.721, 538), (0.854, 0.819, 741), (0.985, 0.985, 6400)]
+
+(b') CALIBRATION on Caution-present  (n=884, tau=0.2) — CENSORED slice, reference only
+    abs calibration error    = 0.257
+
+(c) PREVALENCE on random pool  (n=30,000)
+    true Caution prevalence = 28.133%
+    pred Caution prevalence = 28.257%
+
+----------------------------------------------------------------------
+VERDICT: MEASUREMENT ARTIFACT. The model recovers Caution well; the tiny stratified n was purely an eval-sampling problem. Rebuild the eval set from the cached balanced slice and re-report. No retraining needed.
+======================================================================

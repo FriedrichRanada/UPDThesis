@@ -1,0 +1,4 @@
+NutriContext — Auxiliary Flag-Head Ablation: Verdict
+========================================================
+
+Insufficient sweep to render a verdict (need w_flag=0 plus at least one positive weight).

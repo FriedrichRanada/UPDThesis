@@ -1,0 +1,33 @@
+[diag] loading OFF: off_surviving\off_surviving.tsv
+[diag] loading checkpoint: study_ckpts\persona\persona__persona_on_s2.pt (device=cuda)
+[diag] rejection-sampling Acceptable (target argmax=2000, present=4000, tau=0.2) — teacher is CPU-bound, be patient …
+[diag] sampling done: {'drawn': 50000, 'hit_rate': 0.04, 'n_argmax': 2000, 'n_present': 474, 'chunks': 1}
+[diag] cached → accept_diag_s2\target_argmax_eval.npz  (n=2,000)
+[diag] cached → accept_diag_s2\target_present_eval.npz  (n=474)
+[diag] drawing representative pool (n=30,000) …
+
+======================================================================
+THIN-CLASS DIAGNOSTIC REPORT — target: Acceptable (idx 1)
+======================================================================
+sampling hit-rate (argmax==Acceptable): 4.0000%  (2,000 kept of 50,000 drawn)
+
+(a) RECALL on true-Acceptable  (n=2,000)
+    recall(Acceptable) = 0.824
+    where true-Acceptable rows are predicted: {'Slots In': 0.0665, 'Acceptable': 0.8235, 'Caution': 0.11, 'Budget Breaker': 0.0}
+
+(b) CALIBRATION on random pool  (n=30,000) — HEADLINE
+    mean predicted P(Acceptable) = 0.054
+    mean true    P(Acceptable)  = 0.056
+    abs calibration error    = 0.022
+    reliability [pred, true, n]: [(0.002, 0.002, 27542), (0.148, 0.14, 331), (0.249, 0.269, 200), (0.353, 0.338, 151), (0.449, 0.46, 156), (0.549, 0.562, 183), (0.653, 0.653, 152), (0.748, 0.775, 236), (0.853, 0.887, 319), (0.958, 0.983, 730)]
+
+(b') CALIBRATION on Acceptable-present  (n=474, tau=0.2) — CENSORED slice, reference only
+    abs calibration error    = 0.248
+
+(c) PREVALENCE on random pool  (n=30,000)
+    true Acceptable prevalence = 5.560%
+    pred Acceptable prevalence = 5.470%
+
+----------------------------------------------------------------------
+VERDICT: MEASUREMENT ARTIFACT. The model recovers Acceptable well; the tiny stratified n was purely an eval-sampling problem. Rebuild the eval set from the cached balanced slice and re-report. No retraining needed.
+======================================================================

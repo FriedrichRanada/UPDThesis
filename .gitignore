@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Thesis LaTeX (lives on Overleaf)
+thesis chapters/
+appendix.tex
+build_check.sh
+
+# Defense materials
+*.pptx
+*.mp4
+NutriContext_Defense_*.pdf
+NutriContext_Jargon_Glossary.pdf
+NutriContext_poster_v3.*
+NutriContext_AbstractVideo*
+Poster redesign*
+posterranada.pdf
+
+# Internal handoff / session docs
+HANDOFF*.md
+PROJECT_STATE*.md
+DEFENSE_BRIEF*.md
+DEPLOYMENT_CONFUSION*.md
+SECTION_MAP.md
+CHANGELOG.md
+
+# Poster HTML previews
+poster_redesign_*.html
+_poster_preview*.png
+
+# Streamlit config
+.streamlit/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
